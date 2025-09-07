@@ -1,22 +1,34 @@
 import React, { useState } from "react";
 import { Text, TextInput, View } from "react-native";
+import AnimatedText from "../animation/headerAnimation";
 
 function TextInputComponent({
   placeholder,
   name,
+  value,
+  handleInputChange,
 }: {
   placeholder?: string;
   name: string;
+  value: string;
+  handleInputChange: (text: string) => void;
 }) {
   const [isFocused, setIsFocused] = useState(false);
 
   return (
     <View>
-      {isFocused && <Text style={TextInputStyles.displayName}>{name}</Text>}
+      {isFocused && (
+        <AnimatedText isHorizontal customStyle={TextInputStyles.displayName}>
+          <Text>{name}</Text>
+        </AnimatedText>
+      )}
       <TextInput
         style={TextInputStyles.input}
         placeholder={placeholder}
         onFocus={() => setIsFocused(true)}
+        value={value}
+        onChangeText={handleInputChange}
+        autoCapitalize="none"
       />
     </View>
   );

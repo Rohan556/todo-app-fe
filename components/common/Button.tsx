@@ -1,17 +1,30 @@
 import React from "react";
 import { Text, TouchableOpacity } from "react-native";
 
-function ButtonComponent({ title }: { title: string }) {
+function ButtonComponent({
+  title,
+  handleButtonClick,
+  customStyles,
+  type = "Primary",
+}: {
+  title: string;
+  handleButtonClick?: () => void;
+  customStyles?: object;
+  type?: "Primary" | "Secondary";
+}) {
+  const backgroundColor = type === "Primary" ? "#007AFF" : "#FF3B30";
+
   return (
-    <TouchableOpacity>
-      <Text style={buttonStyles.button}>{title}</Text>
+    <TouchableOpacity onPress={handleButtonClick}>
+      <Text style={[buttonStyles.button, customStyles, { backgroundColor }]}>
+        {title}
+      </Text>
     </TouchableOpacity>
   );
 }
 
 const buttonStyles = {
   button: {
-    backgroundColor: "#007AFF",
     paddingVertical: 10,
     paddingHorizontal: 20,
     borderRadius: 5,
@@ -19,6 +32,9 @@ const buttonStyles = {
     fontSize: 16,
     fontWeight: "bold",
     textAlign: "center",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
 };
 

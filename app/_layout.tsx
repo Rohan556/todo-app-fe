@@ -1,12 +1,15 @@
+import { TodoProvider } from "@/context/TodoContext";
+import store from "@/redux/store";
 import { Redirect, Stack, usePathname } from "expo-router";
 import { SafeAreaView } from "react-native";
+import { Provider, useSelector } from "react-redux";
 
 function RouteGuard({ children }: { children: React.ReactNode }) {
-  const isLoggedIn = false;
+  const token = useSelector((state: any) => state.auth.token);
 
   const pathname = usePathname();
 
-  if (!isLoggedIn && pathname !== "/auth") {
+  if (!token && pathname !== "/auth") {
     return <Redirect href="/auth" />;
   }
 
@@ -15,10 +18,14 @@ function RouteGuard({ children }: { children: React.ReactNode }) {
 
 export default function RootLayout() {
   return (
-    <RouteGuard>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      </Stack>
-    </RouteGuard>
+    <Provider store={store}>
+      <RouteGuard>
+        <TodoProvider>
+          <Stack>
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          </Stack>
+        </TodoProvider>
+      </RouteGuard>
+    </Provider>
   );
 }
